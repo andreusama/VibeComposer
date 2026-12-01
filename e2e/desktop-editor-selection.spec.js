@@ -43,6 +43,8 @@ test('a line does not move when it turns into a text field', async ({ page }) =>
   const seed = await seedSongWithChord({ title, lines: LINES, chords: [{ lineIndex: 0, position: 0, name: 'Am' }] });
   try {
     await openEditor(page, title);
+    // Chords load a moment after the text and make their line taller: measure after.
+    await expect(page.locator('.lc-pill').first()).toBeVisible();
     const rows = page.locator('.ne-row');
     const heights = async () => (await rows.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height * 10) / 10)));
     const tops = async () => (await rows.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top * 10) / 10)));
